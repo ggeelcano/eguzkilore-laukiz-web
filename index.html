@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Rural Eguzkilore · Laukiz · A 15 min de Bilbao</title>
+<meta name="description" content="Casa rural exclusiva en Laukiz (Bizkaia) para 17 personas. Piscina climatizada con techo retráctil, 3.000 m² de jardín, instalaciones deportivas y bosque privado. A 15 minutos de Bilbao y las playas.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Casa Rural Eguzkilore · Laukiz, Bizkaia">
+<meta property="og:description" content="Tu casa rural para 17 personas con piscina climatizada, jardín de 3.000 m² e instalaciones deportivas. A 15 min de Bilbao.">
+<meta property="og:image" content="img/pool1.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#2f3d2f;        /* verde bosque profundo */
+  --green-2:#43583f;
+  --moss:#6b7d5a;
+  --gold:#b08d57;         /* dorado/terracota cálido */
+  --gold-light:#c9a877;
+  --cream:#f6f1e7;
+  --cream-2:#efe7d6;
+  --ink:#26241f;
+  --muted:#6f6a5f;
+  --white:#ffffff;
+  --shadow:0 24px 60px -28px rgba(38,36,31,.45);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:500;line-height:1.12;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.eyebrow{
+  font-family:'Inter',sans-serif;text-transform:uppercase;letter-spacing:.28em;
+  font-size:.72rem;font-weight:600;color:var(--gold);margin-bottom:18px;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 30px;border-radius:50px;font-weight:600;font-size:.95rem;
+  cursor:pointer;border:none;transition:.35s cubic-bezier(.2,.7,.3,1);
+  font-family:'Inter',sans-serif;
+}
+.btn-primary{background:var(--gold);color:#fff;box-shadow:0 14px 30px -12px rgba(176,141,87,.7)}
+.btn-primary:hover{background:#9c7a45;transform:translateY(-3px)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.btn-dark{background:var(--green);color:#fff}
+.btn-dark:hover{background:var(--green-2);transform:translateY(-3px)}
+.btn-wa{background:#25d366;color:#fff}
+.btn-wa:hover{background:#1eb858;transform:translateY(-3px)}
+
+/* ---------- NAV ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:22px 0;transition:.4s;
+}
+header.scrolled{background:rgba(246,241,231,.92);backdrop-filter:blur(14px);padding:13px 0;box-shadow:0 8px 30px -20px rgba(0,0,0,.4)}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:13px;color:#fff;transition:.4s}
+header.scrolled .brand{color:var(--green)}
+.brand .mark{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:var(--gold);color:#fff;font-family:'Fraunces',serif;font-size:1.35rem;flex:none;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);
+}
+.brand .name{font-family:'Fraunces',serif;font-size:1.4rem;line-height:1}
+.brand .name small{display:block;font-family:'Inter';font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;opacity:.75;margin-top:3px;font-weight:500}
+.menu{display:flex;align-items:center;gap:34px}
+.menu a{color:rgba(255,255,255,.92);font-size:.92rem;font-weight:500;position:relative;transition:.3s}
+.menu a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--gold);transition:.3s}
+.menu a:hover::after{width:100%}
+header.scrolled .menu a{color:var(--ink)}
+.nav-cta{padding:11px 24px;font-size:.88rem}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:8px}
+.burger span{width:26px;height:2px;background:#fff;transition:.3s}
+header.scrolled .burger span{background:var(--green)}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  background:linear-gradient(180deg,rgba(30,38,28,.55),rgba(30,38,28,.35) 45%,rgba(30,38,28,.72)),url('img/pool1.jpg') center/cover no-repeat;
+  color:#fff;
+}
+.hero-inner{max-width:780px;padding-top:80px}
+.hero h1{font-size:clamp(2.6rem,6vw,5rem);margin:14px 0 22px;font-weight:400}
+.hero h1 em{font-style:italic;color:var(--gold-light)}
+.hero p{font-size:clamp(1.05rem,2vw,1.3rem);max-width:560px;color:rgba(255,255,255,.92);font-weight:300}
+.hero-cta{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap}
+.hero-badges{display:flex;gap:26px;margin-top:54px;flex-wrap:wrap}
+.hero-badge{display:flex;align-items:center;gap:10px;font-size:.9rem;color:rgba(255,255,255,.9)}
+.hero-badge .star{color:var(--gold-light)}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;animation:bob 2.4s infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* ---------- STATS ---------- */
+.stats{background:var(--green);color:var(--cream);padding:42px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;text-align:center}
+.stat .num{font-family:'Fraunces',serif;font-size:2.4rem;color:var(--gold-light);line-height:1}
+.stat .lbl{font-size:.82rem;letter-spacing:.05em;color:rgba(246,241,231,.78);margin-top:8px}
+.stat+.stat{border-left:1px solid rgba(255,255,255,.12)}
+
+/* ---------- SECTIONS ---------- */
+section{position:relative}
+.pad{padding:110px 0}
+.section-head{max-width:680px;margin-bottom:56px}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.section-head h2{font-size:clamp(2rem,4vw,3rem);color:var(--green)}
+.section-head p{color:var(--muted);font-size:1.08rem;margin-top:18px}
+
+/* intro split */
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.split .copy h2{font-size:clamp(2rem,4vw,3rem);color:var(--green);margin-bottom:22px}
+.split .copy p{color:var(--muted);font-size:1.06rem;margin-bottom:18px}
+.split .imgs{position:relative}
+.split .imgs img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%;height:480px;object-fit:cover}
+.split .imgs .float{position:absolute;width:46%;height:200px;right:-26px;bottom:-30px;border:6px solid var(--cream);object-fit:cover}
+.feature-list{list-style:none;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.feature-list li{display:flex;align-items:center;gap:10px;font-size:.96rem;color:var(--ink)}
+.feature-list li i{color:var(--gold);font-style:normal;font-weight:700}
+
+/* exterior showcase */
+.exterior{background:var(--cream-2)}
+.show-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:230px 230px;gap:18px}
+.show-grid figure{position:relative;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.show-grid figure img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.show-grid figure:hover img{transform:scale(1.07)}
+.show-grid figcaption{position:absolute;left:0;bottom:0;right:0;padding:18px;color:#fff;font-family:'Fraunces',serif;font-size:1.1rem;background:linear-gradient(transparent,rgba(20,26,18,.78))}
+.show-grid .big{grid-row:span 2}
+
+/* rooms */
+.rooms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.room{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 50px -34px rgba(0,0,0,.45);transition:.4s}
+.room:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+.room img{width:100%;height:240px;object-fit:cover}
+.room .body{padding:26px 24px 30px}
+.room .tag{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.room h3{font-size:1.5rem;color:var(--green);margin:8px 0 12px}
+.room p{color:var(--muted);font-size:.96rem}
+
+/* amenities */
+.amen{background:var(--green);color:var(--cream)}
+.amen .section-head h2{color:#fff}
+.amen .section-head p{color:rgba(246,241,231,.75)}
+.amen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.amen-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:30px 24px;transition:.35s}
+.amen-card:hover{background:rgba(176,141,87,.16);border-color:rgba(201,168,119,.4);transform:translateY(-5px)}
+.amen-card .ico{font-size:1.7rem;margin-bottom:14px}
+.amen-card h4{font-size:1.12rem;color:#fff;margin-bottom:6px;font-family:'Fraunces'}
+.amen-card p{font-size:.88rem;color:rgba(246,241,231,.7)}
+
+/* gallery */
+.gallery-grid{columns:3;column-gap:16px}
+.gallery-grid img{width:100%;margin-bottom:16px;border-radius:12px;cursor:pointer;transition:.4s;break-inside:avoid}
+.gallery-grid img:hover{transform:scale(1.02);filter:brightness(1.05)}
+
+/* rates */
+.rates{background:var(--cream-2)}
+.rates-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rate-card{background:#fff;border-radius:var(--radius);padding:38px 32px;text-align:center;box-shadow:0 18px 50px -36px rgba(0,0,0,.4);border:1px solid rgba(176,141,87,.14);position:relative;transition:.4s}
+.rate-card:hover{transform:translateY(-8px)}
+.rate-card.featured{border:2px solid var(--gold);box-shadow:0 30px 60px -30px rgba(176,141,87,.5)}
+.rate-card.featured::before{content:'Más demandada';position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 16px;border-radius:50px;font-weight:600}
+.rate-card .season{font-family:'Fraunces';font-size:1.4rem;color:var(--green)}
+.rate-card .months{font-size:.84rem;color:var(--muted);margin:6px 0 22px}
+.rate-card .price{font-family:'Fraunces';font-size:3rem;color:var(--gold);line-height:1}
+.rate-card .price span{font-size:1rem;color:var(--muted);font-family:'Inter'}
+.rate-card .min{font-size:.85rem;color:var(--muted);margin-top:10px;padding-top:18px;border-top:1px solid #eee5d4}
+.rates-note{text-align:center;color:var(--muted);font-size:.92rem;margin-top:34px}
+
+/* reviews */
+.reviews-top{display:flex;align-items:center;justify-content:center;gap:40px;margin-bottom:50px;flex-wrap:wrap}
+.score-big{text-align:center}
+.score-big .n{font-family:'Fraunces';font-size:4rem;color:var(--gold);line-height:1}
+.score-big .stars{color:var(--gold);letter-spacing:3px;font-size:1.1rem}
+.score-big .src{font-size:.82rem;color:var(--muted);margin-top:6px}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.review{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:0 18px 50px -38px rgba(0,0,0,.4)}
+.review .stars{color:var(--gold);letter-spacing:2px;margin-bottom:14px}
+.review p{font-size:1rem;color:var(--ink);font-style:italic;line-height:1.7}
+.review .who{display:flex;align-items:center;gap:12px;margin-top:20px}
+.review .av{width:44px;height:44px;border-radius:50%;background:var(--green);color:var(--cream);display:grid;place-items:center;font-family:'Fraunces';font-size:1.1rem;flex:none}
+.review .who b{display:block;font-size:.95rem}
+.review .who small{color:var(--muted);font-size:.82rem}
+
+/* location */
+.loc{background:var(--green);color:var(--cream)}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.loc .section-head h2{color:#fff}
+.loc-copy h2{color:#fff;font-size:clamp(2rem,4vw,2.8rem);margin-bottom:20px}
+.loc-copy p{color:rgba(246,241,231,.82);margin-bottom:24px}
+.near{list-style:none;display:grid;gap:14px}
+.near li{display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12);font-size:.98rem}
+.near li span{color:var(--gold-light);font-weight:600}
+.loc-map{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-height:420px;border:6px solid rgba(255,255,255,.06)}
+.loc-map iframe{width:100%;height:100%;min-height:420px;border:0;display:block;filter:grayscale(.2) contrast(1.05)}
+
+/* contact / reservar */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+.contact-info h2{font-size:clamp(2rem,4vw,2.8rem);color:var(--green);margin-bottom:20px}
+.contact-info p{color:var(--muted);margin-bottom:30px;font-size:1.05rem}
+.ci-list{list-style:none;display:grid;gap:22px;margin-bottom:34px}
+.ci-list li{display:flex;gap:16px;align-items:flex-start}
+.ci-list .ico{width:46px;height:46px;border-radius:12px;background:var(--cream-2);color:var(--gold);display:grid;place-items:center;font-size:1.2rem;flex:none}
+.ci-list b{display:block;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;font-weight:600}
+.ci-list a,.ci-list span{font-size:1.06rem;color:var(--ink)}
+.form{background:#fff;border-radius:var(--radius);padding:38px;box-shadow:var(--shadow)}
+.form h3{font-size:1.5rem;color:var(--green);margin-bottom:6px}
+.form .sub{color:var(--muted);font-size:.92rem;margin-bottom:26px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:.82rem;font-weight:600;margin-bottom:7px;color:var(--ink)}
+.field input,.field textarea,.field select{
+  width:100%;padding:13px 16px;border:1.5px solid #e6ddc9;border-radius:11px;
+  font-family:'Inter';font-size:.96rem;background:var(--cream);transition:.3s;color:var(--ink);
+}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold);background:#fff}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .btn{width:100%;justify-content:center;margin-top:8px}
+.form-note{text-align:center;font-size:.82rem;color:var(--muted);margin-top:14px}
+
+/* footer */
+footer{background:var(--ink);color:rgba(246,241,231,.7);padding:64px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:44px}
+.foot-brand .name{font-family:'Fraunces';font-size:1.6rem;color:var(--cream)}
+.foot-brand p{margin-top:16px;font-size:.94rem;max-width:300px}
+.foot-col h5{color:var(--cream);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;font-weight:600}
+.foot-col a,.foot-col span{display:block;font-size:.94rem;margin-bottom:11px;transition:.3s}
+.foot-col a:hover{color:var(--gold-light)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.85rem}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(20,22,16,.94);z-index:200;display:none;align-items:center;justify-content:center;padding:30px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90%;max-height:88vh;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lightbox .close{position:absolute;top:24px;right:34px;color:#fff;font-size:2.4rem;cursor:pointer;line-height:1}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:.9s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:980px){
+  .menu{position:fixed;inset:0 0 0 auto;width:78%;max-width:340px;background:var(--green);flex-direction:column;justify-content:center;align-items:flex-start;padding:60px 40px;gap:26px;transform:translateX(100%);transition:.4s;z-index:99}
+  .menu.open{transform:none}
+  .menu a{color:var(--cream)!important;font-size:1.15rem}
+  .menu .nav-cta{background:var(--gold);color:#fff}
+  .burger{display:flex}
+  header.scrolled .burger span,.burger span{background:#fff}
+  header.scrolled .burger span{background:var(--green)}
+  .split{grid-template-columns:1fr;gap:40px}
+  .split .imgs img{height:380px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:30px 10px}
+  .stat:nth-child(odd){border-left:none}
+  .show-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .show-grid .big{grid-column:span 2;grid-row:auto;height:280px}
+  .show-grid figure{height:200px}
+  .rooms-grid,.amen-grid,.rates-grid,.reviews-grid{grid-template-columns:1fr}
+  .amen-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{columns:2}
+  .loc-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .feature-list{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .wrap{padding:0 20px}
+  .pad{padding:74px 0}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{justify-content:center}
+  .amen-grid{grid-template-columns:1fr}
+  .gallery-grid{columns:1}
+  .field-row{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .reviews-top{gap:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#inicio" class="brand">
+      <span class="mark">E</span>
+      <span class="name">Eguzkilore<small>Casa Rural · Laukiz</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#casa">La Casa</a>
+      <a href="#exterior">Exterior</a>
+      <a href="#estancias">Estancias</a>
+      <a href="#tarifas">Tarifas</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#reservar" class="btn btn-primary nav-cta">Reservar</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-inner">
+    <div class="eyebrow" style="color:var(--gold-light)">Laukiz · Bizkaia · A 15 min de Bilbao</div>
+    <h1>Tu casa rural<br>rodeada de <em>naturaleza</em></h1>
+    <p>Una finca privada para hasta 17 personas con piscina climatizada, 3.000 m² de jardín, bosque e instalaciones deportivas. El refugio perfecto para familias y grupos.</p>
+    <div class="hero-cta">
+      <a href="#reservar" class="btn btn-primary">Consultar disponibilidad</a>
+      <a href="#exterior" class="btn btn-ghost">Descubrir la casa</a>
+    </div>
+    <div class="hero-badges">
+      <div class="hero-badge"><span class="star">★</span> 9,3/10 · 145 opiniones reales</div>
+      <div class="hero-badge">🏡 6 habitaciones · 17 plazas</div>
+      <div class="hero-badge">🏊 Piscina climatizada todo el año</div>
+    </div>
+  </div>
+  <div class="scroll-hint">Desliza<span>↓</span></div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><div class="num">17</div><div class="lbl">Plazas</div></div>
+    <div class="stat"><div class="num">6</div><div class="lbl">Habitaciones con baño</div></div>
+    <div class="stat"><div class="num">3.000</div><div class="lbl">m² de jardín</div></div>
+    <div class="stat"><div class="num">15'</div><div class="lbl">de Bilbao</div></div>
+    <div class="stat"><div class="num">4,8★</div><div class="lbl">Valoración media</div></div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="pad" id="casa">
+  <div class="wrap split">
+    <div class="copy reveal">
+      <div class="eyebrow">La casa</div>
+      <h2>Un caserío para disfrutar sin prisas</h2>
+      <p>Eguzkilore es una casa rural independiente en el corazón de Laukiz, pensada para que familias y grupos vivan su propio espacio sin compartir con nadie. Tres plantas de confort rústico, una cocina amplia con mesa para 12 comensales y un salón con chimenea donde reunirse al caer la tarde.</p>
+      <p>Fuera, la finca se abre a 3.000 m² de jardín, bosque privado y una piscina climatizada con techo retráctil para bañarse cualquier día del año. Naturaleza, intimidad y todo el equipamiento de una casa de verdad.</p>
+      <ul class="feature-list">
+        <li><i>✓</i> Casa completa y privada</li>
+        <li><i>✓</i> Piscina de agua salada climatizada</li>
+        <li><i>✓</i> Cocina totalmente equipada</li>
+        <li><i>✓</i> Habitación adaptada en planta baja</li>
+        <li><i>✓</i> WiFi en toda la casa</li>
+        <li><i>✓</i> Aparcamiento privado</li>
+      </ul>
+    </div>
+    <div class="imgs reveal">
+      <img src="img/ext4.jpg" alt="Exterior de la casa rural Eguzkilore">
+      <img class="float" src="img/kitchen1.jpg" alt="Cocina equipada con mesa para 12">
+    </div>
+  </div>
+</section>
+
+<!-- EXTERIOR SHOWCASE -->
+<section class="pad exterior" id="exterior">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">El exterior</div>
+      <h2>Un parque de ocio para ti solo</h2>
+      <p>Lo que de verdad hace única a Eguzkilore está fuera: una finca preparada para que mayores y pequeños no quieran volver a casa.</p>
+    </div>
+    <div class="show-grid reveal">
+      <figure class="big"><img src="img/pool2.jpg" alt="Piscina climatizada con techo retráctil"><figcaption>Piscina climatizada con techo retráctil</figcaption></figure>
+      <figure><img src="img/ext3.jpg" alt="Campo de fútbol"><figcaption>Campo de fútbol</figcaption></figure>
+      <figure><img src="img/ext7.jpg" alt="Baloncesto y vóley playa"><figcaption>Baloncesto y vóley playa</figcaption></figure>
+      <figure><img src="img/ext1.jpg" alt="Pista deportiva"><figcaption>Pista multideporte</figcaption></figure>
+      <figure><img src="img/ext2.jpg" alt="Zona de jardín y bosque"><figcaption>Jardín y bosque privado</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ESTANCIAS / ROOMS -->
+<section class="pad" id="estancias">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Las estancias</div>
+      <h2>Espacio de sobra en cada rincón</h2>
+      <p>Seis habitaciones dobles, todas con baño completo, repartidas en tres plantas para que cada familia tenga su intimidad.</p>
+    </div>
+    <div class="rooms-grid">
+      <article class="room reveal">
+        <img src="img/baja2.jpg" alt="Planta baja, salón y cocina">
+        <div class="body">
+          <div class="tag">Planta baja</div>
+          <h3>Salón, cocina y zona accesible</h3>
+          <p>Amplio salón con TV, cocina totalmente equipada, mesa para 12 comensales con salida al jardín y un dormitorio adaptado con baño para personas con movilidad reducida.</p>
+        </div>
+      </article>
+      <article class="room reveal">
+        <img src="img/room1.jpg" alt="Dormitorios de la primera planta">
+        <div class="body">
+          <div class="tag">Primera planta</div>
+          <h3>Tres dormitorios dobles</h3>
+          <p>Tres habitaciones dobles con baño propio y posibilidad de cama supletoria. Todas con TV, calefacción y WiFi, decoradas con calidez rústica.</p>
+        </div>
+      </article>
+      <article class="room reveal">
+        <img src="img/atico1.jpg" alt="Suite del ático">
+        <div class="body">
+          <div class="tag">Ático</div>
+          <h3>Suites bajo cubierta</h3>
+          <p>El espacio más acogedor de la casa: dormitorios abuhardillados con baño, luz natural y ese encanto especial de las últimas plantas de los caseríos.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="pad amen">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow" style="color:var(--gold-light)">Todo incluido</div>
+      <h2>Equipada para que no falte de nada</h2>
+      <p>Más de una docena de servicios pensados para estancias largas, en familia o con amigos.</p>
+    </div>
+    <div class="amen-grid">
+      <div class="amen-card reveal"><div class="ico">🏊</div><h4>Piscina climatizada</h4><p>Agua salada y techo retráctil, todo el año.</p></div>
+      <div class="amen-card reveal"><div class="ico">⚽</div><h4>Instalaciones deportivas</h4><p>Fútbol, baloncesto y vóley playa.</p></div>
+      <div class="amen-card reveal"><div class="ico">🌳</div><h4>3.000 m² de jardín</h4><p>Con bosque privado y zonas de ocio.</p></div>
+      <div class="amen-card reveal"><div class="ico">🍖</div><h4>Barbacoa</h4><p>Zona exterior para comidas al aire libre.</p></div>
+      <div class="amen-card reveal"><div class="ico">🏓</div><h4>Sala de juegos</h4><p>Ping pong, TV y cama elástica.</p></div>
+      <div class="amen-card reveal"><div class="ico">🍳</div><h4>Cocina completa</h4><p>Equipada y mesa para 12 comensales.</p></div>
+      <div class="amen-card reveal"><div class="ico">📶</div><h4>WiFi gratuito</h4><p>Conexión en toda la casa.</p></div>
+      <div class="amen-card reveal"><div class="ico">🚗</div><h4>Aparcamiento privado</h4><p>Dentro de la finca, para varios coches.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="pad" id="galeria">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Galería</div>
+      <h2>Mira cada detalle</h2>
+      <p>Fotografías reales de la casa, el jardín y las estancias.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <img src="img/pool1.jpg" alt="Piscina">
+      <img src="img/room2.jpg" alt="Dormitorio">
+      <img src="img/ext7.jpg" alt="Pista deportiva">
+      <img src="img/living1.jpg" alt="Escalera interior">
+      <img src="img/kitchen1.jpg" alt="Cocina">
+      <img src="img/atico3.jpg" alt="Ático">
+      <img src="img/ext3.jpg" alt="Campo de fútbol">
+      <img src="img/room4.jpg" alt="Habitación">
+      <img src="img/baja1.jpg" alt="Salón">
+      <img src="img/ext8.jpg" alt="Exterior">
+      <img src="img/atico4.jpg" alt="Dormitorio ático">
+      <img src="img/ext5.jpg" alt="Jardín">
+    </div>
+  </div>
+</section>
+
+<!-- RATES -->
+<section class="pad rates" id="tarifas">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Tarifas 2026</div>
+      <h2>Precio por noche de la casa completa</h2>
+      <p>Alquilas toda la casa para tu grupo. Sin sorpresas: estos son los precios oficiales del año.</p>
+    </div>
+    <div class="rates-grid">
+      <div class="rate-card reveal">
+        <div class="season">Temporada baja</div>
+        <div class="months">Ene–Abr · Oct–Dic</div>
+        <div class="price">545€ <span>/ noche</span></div>
+        <div class="min">Mínimo 2 noches</div>
+      </div>
+      <div class="rate-card featured reveal">
+        <div class="season">Temporada media</div>
+        <div class="months">May · Jun · Sep</div>
+        <div class="price">695€ <span>/ noche</span></div>
+        <div class="min">Mínimo 2 noches · Puentes 3 noches</div>
+      </div>
+      <div class="rate-card reveal">
+        <div class="season">Temporada alta</div>
+        <div class="months">Julio · Agosto</div>
+        <div class="price">990€ <span>/ noche</span></div>
+        <div class="min">Mínimo 4 noches</div>
+      </div>
+    </div>
+    <p class="rates-note">¿Buscas fechas concretas o un fin de semana especial? Escríbenos por WhatsApp y te confirmamos disponibilidad al instante.</p>
+    <div style="text-align:center;margin-top:24px"><a href="#reservar" class="btn btn-dark">Consultar mi fecha</a></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="pad" id="opiniones">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Opiniones</div>
+      <h2>Lo que dicen quienes ya han venido</h2>
+    </div>
+    <div class="reviews-top reveal">
+      <div class="score-big">
+        <div class="n">9,3</div>
+        <div class="stars">★★★★★</div>
+        <div class="src">en Booking · 66 opiniones</div>
+      </div>
+      <div class="score-big">
+        <div class="n">4,8</div>
+        <div class="stars">★★★★★</div>
+        <div class="src">media de 145 reseñas</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>“La casa está impecable y muy bien equipada. Los niños no salían del jardín y la piscina, y nosotros encantados. Xabi, el anfitrión, atentísimo en todo momento.”</p>
+        <div class="who"><span class="av">M</span><div><b>María</b><small>Familia · Vitoria-Gasteiz</small></div></div>
+      </div>
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>“Situación inmejorable para visitar Bilbao y la costa, y a la vez en plena naturaleza. La piscina climatizada en pleno invierno fue todo un acierto. Repetiremos seguro.”</p>
+        <div class="who"><span class="av">J</span><div><b>Jon</b><small>Grupo de amigos · Donostia</small></div></div>
+      </div>
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>“Limpieza de 10, espacio de sobra para 17 personas y unas instalaciones deportivas que no esperábamos. Una casa rural completísima, ideal para celebraciones.”</p>
+        <div class="who"><span class="av">A</span><div><b>Ana</b><small>Reunión familiar · Madrid</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="pad loc" id="ubicacion">
+  <div class="wrap loc-grid">
+    <div class="loc-copy reveal">
+      <div class="eyebrow" style="color:var(--gold-light)">Ubicación</div>
+      <h2>En plena naturaleza, a un paso de todo</h2>
+      <p>Eguzkilore está en Laukiz, en el corazón de Uribe-Kosta. Disfrutas de la tranquilidad del campo con Bilbao, el aeropuerto y las mejores playas de Bizkaia a pocos minutos en coche.</p>
+      <ul class="near">
+        <li>Bilbao <span>15 min</span></li>
+        <li>Aeropuerto de Bilbao (BIO) <span>10 min</span></li>
+        <li>Playas de Plentzia y Gorliz <span>12 min</span></li>
+        <li>Bermeo y Gaztelugatxe <span>30 min</span></li>
+        <li>Guggenheim y Casco Viejo <span>18 min</span></li>
+      </ul>
+      <p style="margin-top:26px;font-size:.95rem"><strong style="color:var(--gold-light)">Dirección:</strong> Bº Agirre, 16-D · 48111 Laukiz (Bizkaia)</p>
+    </div>
+    <div class="loc-map reveal">
+      <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Barrio%20Agirre%2016%20Laukiz%20Bizkaia&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / RESERVAR -->
+<section class="pad" id="reservar">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <div class="eyebrow">Reservas</div>
+      <h2>Reserva tu estancia</h2>
+      <p>Cuéntanos tus fechas y te confirmamos disponibilidad sin compromiso. Atendemos personalmente cada solicitud.</p>
+      <ul class="ci-list">
+        <li><div class="ico">📞</div><div><b>Teléfono</b><a href="tel:+34609367027">609 367 027</a> · <a href="tel:+34609366417">609 366 417</a></div></li>
+        <li><div class="ico">💬</div><div><b>WhatsApp</b><a href="https://wa.me/34609367027" target="_blank">Escríbenos al 609 367 027</a></div></li>
+        <li><div class="ico">✉️</div><div><b>Email</b><a href="mailto:txabikath@hotmail.com">txabikath@hotmail.com</a></div></li>
+        <li><div class="ico">📍</div><div><b>Dirección</b><span>Bº Agirre, 16-D · 48111 Laukiz (Bizkaia)</span></div></li>
+      </ul>
+      <a href="https://wa.me/34609367027?text=Hola%20Xabi%2C%20me%20gustar%C3%ADa%20consultar%20disponibilidad%20en%20la%20casa%20rural%20Eguzkilore" target="_blank" class="btn btn-wa">💬 Reservar por WhatsApp</a>
+    </div>
+
+    <form class="form reveal" id="resForm">
+      <h3>Solicita tu reserva</h3>
+      <p class="sub">Rellena el formulario y abriremos WhatsApp con tu consulta lista para enviar.</p>
+      <div class="field">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" placeholder="Tu nombre" required>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="entrada">Entrada</label>
+          <input type="date" id="entrada" required>
+        </div>
+        <div class="field">
+          <label for="salida">Salida</label>
+          <input type="date" id="salida" required>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="personas">Personas</label>
+          <select id="personas">
+            <option>1-4 personas</option>
+            <option>5-8 personas</option>
+            <option>9-12 personas</option>
+            <option>13-17 personas</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tel">Tu teléfono</label>
+          <input type="tel" id="tel" placeholder="6XX XXX XXX">
+        </div>
+      </div>
+      <div class="field">
+        <label for="msg">Mensaje (opcional)</label>
+        <textarea id="msg" rows="3" placeholder="¿Algún detalle que debamos saber?"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Enviar solicitud por WhatsApp</button>
+      <p class="form-note">Sin compromiso · Te respondemos en el mismo día</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="name">Eguzkilore</div>
+        <p>Casa rural para grupos y familias en Laukiz, Bizkaia. Naturaleza, confort y diversión a 15 minutos de Bilbao.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Explora</h5>
+        <a href="#casa">La Casa</a>
+        <a href="#exterior">Exterior</a>
+        <a href="#estancias">Estancias</a>
+        <a href="#tarifas">Tarifas</a>
+        <a href="#opiniones">Opiniones</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contacto</h5>
+        <a href="tel:+34609367027">609 367 027</a>
+        <a href="mailto:txabikath@hotmail.com">txabikath@hotmail.com</a>
+        <span>Bº Agirre, 16-D</span>
+        <span>48111 Laukiz (Bizkaia)</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Casa Rural Eguzkilore · Laukiz</span>
+      <span>Hecho con cariño en Bizkaia</span>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox"><span class="close" id="lbClose">×</span><img id="lbImg" src="" alt=""></div>
+
+<script>
+// header scroll
+const header=document.getElementById('header');
+addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>40));
+
+// mobile menu
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// lightbox
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
+document.querySelectorAll('.gallery-grid img').forEach(img=>img.addEventListener('click',()=>{lbImg.src=img.src;lb.classList.add('open')}));
+document.getElementById('lbClose').addEventListener('click',()=>lb.classList.remove('open'));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+
+// reservation form -> whatsapp
+document.getElementById('resForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('nombre').value||'—';
+  const ent=document.getElementById('entrada').value||'—';
+  const sal=document.getElementById('salida').value||'—';
+  const per=document.getElementById('personas').value;
+  const tel=document.getElementById('tel').value||'—';
+  const msg=document.getElementById('msg').value;
+  let t=`Hola Xabi! Quiero consultar disponibilidad en la casa rural Eguzkilore.%0A%0A`+
+        `👤 Nombre: ${n}%0A📅 Entrada: ${ent}%0A📅 Salida: ${sal}%0A👥 Personas: ${per}%0A📞 Tel: ${tel}`;
+  if(msg) t+=`%0A📝 ${msg}`;
+  window.open(`https://wa.me/34609367027?text=${t}`,'_blank');
+});
+</script>
+</body>
+</html>
