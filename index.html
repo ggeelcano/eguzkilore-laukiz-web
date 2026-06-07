@@ -92,11 +92,32 @@ header.scrolled .burger span{background:var(--green)}
 /* ---------- HERO ---------- */
 .hero{
   position:relative;min-height:100vh;display:flex;align-items:center;
-  background:linear-gradient(180deg,rgba(30,38,28,.55),rgba(30,38,28,.35) 45%,rgba(30,38,28,.72)),url('img/pool1.jpg') center/cover no-repeat;
-  color:#fff;
+  color:#fff;overflow:hidden;
 }
-.hero-inner{max-width:780px;padding-top:80px}
-.hero h1{font-size:clamp(2.6rem,6vw,5rem);margin:14px 0 22px;font-weight:400}
+.hero-slides{position:absolute;inset:0;z-index:0}
+.hero-slides .slide{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;transform:scale(1.08);
+  animation:heroKen 24s linear infinite;
+}
+.hero-slides .slide:nth-child(1){background-image:url('img/pool1.jpg');animation-delay:0s}
+.hero-slides .slide:nth-child(2){background-image:url('img/ext4.jpg');animation-delay:6s}
+.hero-slides .slide:nth-child(3){background-image:url('img/pool2.jpg');animation-delay:12s}
+.hero-slides .slide:nth-child(4){background-image:url('img/ext2.jpg');animation-delay:18s}
+@keyframes heroKen{
+  0%{opacity:0;transform:scale(1.08)}
+  4%{opacity:1}
+  25%{opacity:1;transform:scale(1.16)}
+  29%{opacity:0;transform:scale(1.18)}
+  100%{opacity:0;transform:scale(1.18)}
+}
+.hero::after{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(30,38,28,.55),rgba(30,38,28,.28) 45%,rgba(20,26,18,.78));
+}
+.hero .wrap{position:relative;z-index:2}
+.hero-inner{max-width:820px;padding-top:80px}
+.hero h1{font-size:clamp(2.8rem,6.4vw,5.4rem);margin:14px 0 22px;font-weight:400}
 .hero h1 em{font-style:italic;color:var(--gold-light)}
 .hero p{font-size:clamp(1.05rem,2vw,1.3rem);max-width:560px;color:rgba(255,255,255,.92);font-weight:300}
 .hero-cta{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap}
@@ -140,6 +161,18 @@ section{position:relative}
 .show-grid figure:hover img{transform:scale(1.07)}
 .show-grid figcaption{position:absolute;left:0;bottom:0;right:0;padding:18px;color:#fff;font-family:'Fraunces',serif;font-size:1.1rem;background:linear-gradient(transparent,rgba(20,26,18,.78))}
 .show-grid .big{grid-row:span 2}
+
+/* parallax banner */
+.parallax{
+  position:relative;min-height:62vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;color:#fff;
+  background:linear-gradient(rgba(20,26,18,.45),rgba(20,26,18,.6)),url('img/pool2.jpg') center/cover fixed no-repeat;
+}
+.parallax .pq{max-width:780px;padding:60px 28px}
+.parallax .pq .eyebrow{color:var(--gold-light);justify-content:center}
+.parallax .pq h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.18}
+.parallax .pq h2 em{font-style:italic;color:var(--gold-light)}
+.parallax .pq .btn{margin-top:34px}
 
 /* rooms */
 .rooms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
@@ -284,6 +317,7 @@ footer{background:var(--ink);color:rgba(246,241,231,.7);padding:64px 0 30px}
   .field-row{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr}
   .reviews-top{gap:20px}
+  .parallax{background-attachment:scroll;min-height:48vh}
 }
 </style>
 </head>
@@ -311,10 +345,16 @@ footer{background:var(--ink);color:rgba(246,241,231,.7);padding:64px 0 30px}
 
 <!-- HERO -->
 <section class="hero" id="inicio">
+  <div class="hero-slides">
+    <div class="slide"></div>
+    <div class="slide"></div>
+    <div class="slide"></div>
+    <div class="slide"></div>
+  </div>
   <div class="wrap hero-inner">
     <div class="eyebrow" style="color:var(--gold-light)">Laukiz · Bizkaia · A 15 min de Bilbao</div>
-    <h1>Tu casa rural<br>rodeada de <em>naturaleza</em></h1>
-    <p>Una finca privada para hasta 17 personas con piscina climatizada, 3.000 m² de jardín, bosque e instalaciones deportivas. El refugio perfecto para familias y grupos.</p>
+    <h1>Una finca <em>entera</em><br>para los vuestros</h1>
+    <p>17 plazas, piscina climatizada todo el año, 3.000 m² de jardín, bosque privado e instalaciones deportivas. La casa rural donde los niños no quieren volver y los mayores tampoco.</p>
     <div class="hero-cta">
       <a href="#reservar" class="btn btn-primary">Consultar disponibilidad</a>
       <a href="#exterior" class="btn btn-ghost">Descubrir la casa</a>
@@ -331,11 +371,11 @@ footer{background:var(--ink);color:rgba(246,241,231,.7);padding:64px 0 30px}
 <!-- STATS -->
 <div class="stats">
   <div class="wrap stats-grid">
-    <div class="stat"><div class="num">17</div><div class="lbl">Plazas</div></div>
-    <div class="stat"><div class="num">6</div><div class="lbl">Habitaciones con baño</div></div>
-    <div class="stat"><div class="num">3.000</div><div class="lbl">m² de jardín</div></div>
-    <div class="stat"><div class="num">15'</div><div class="lbl">de Bilbao</div></div>
-    <div class="stat"><div class="num">4,8★</div><div class="lbl">Valoración media</div></div>
+    <div class="stat"><div class="num" data-target="17">0</div><div class="lbl">Plazas</div></div>
+    <div class="stat"><div class="num" data-target="6">0</div><div class="lbl">Habitaciones con baño</div></div>
+    <div class="stat"><div class="num" data-target="3000" data-sep="1">0</div><div class="lbl">m² de jardín</div></div>
+    <div class="stat"><div class="num" data-target="15" data-suffix="'">0</div><div class="lbl">de Bilbao</div></div>
+    <div class="stat"><div class="num" data-target="4.8" data-decimals="1" data-suffix="★">0</div><div class="lbl">Valoración media</div></div>
   </div>
 </div>
 
@@ -378,6 +418,15 @@ footer{background:var(--ink);color:rgba(246,241,231,.7);padding:64px 0 30px}
       <figure><img src="img/ext1.jpg" alt="Pista deportiva"><figcaption>Pista multideporte</figcaption></figure>
       <figure><img src="img/ext2.jpg" alt="Zona de jardín y bosque"><figcaption>Jardín y bosque privado</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<!-- PARALLAX BANNER -->
+<section class="parallax">
+  <div class="pq reveal">
+    <div class="eyebrow">La experiencia</div>
+    <h2>Báñate en <em>enero</em> con el bosque<br>nevado al otro lado del cristal</h2>
+    <a href="#reservar" class="btn btn-primary">Quiero vivirlo</a>
   </div>
 </section>
 
@@ -664,6 +713,30 @@ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classL
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// animated counters
+function animateNum(el){
+  const target=parseFloat(el.dataset.target);
+  const dec=parseInt(el.dataset.decimals||'0',10);
+  const suffix=el.dataset.suffix||'';
+  const sep=el.dataset.sep==='1';
+  const dur=1500;let start=null;
+  function fmt(v){
+    let s=dec?v.toFixed(dec).replace('.',','):Math.round(v).toString();
+    if(sep)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+    return s+suffix;
+  }
+  function step(t){
+    if(!start)start=t;
+    const p=Math.min((t-start)/dur,1);
+    const eased=1-Math.pow(1-p,3);
+    el.textContent=fmt(target*eased);
+    if(p<1)requestAnimationFrame(step);else el.textContent=fmt(target);
+  }
+  requestAnimationFrame(step);
+}
+const numIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){animateNum(e.target);numIO.unobserve(e.target)}}),{threshold:.5});
+document.querySelectorAll('.num[data-target]').forEach(el=>numIO.observe(el));
 
 // lightbox
 const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
